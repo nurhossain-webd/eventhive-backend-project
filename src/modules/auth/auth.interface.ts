@@ -6,3 +6,7 @@ export interface ISignupPayload {
     password: string;
     role?: UserRole;
 }
+export interface ILoginPayload {
+    email: string;
+    password: string;
+}
