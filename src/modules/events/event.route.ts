@@ -5,8 +5,10 @@ import {
   createEventController,
   getAllEventsController,
   getEventByIdController,
+  updateEventController,
+  deleteEventController,
 } from "./event.controller";
-import { createEventSchema } from "./event.validation";
+import { createEventSchema, updateEventSchema } from "./event.validation";
 
 const router = Router();
 
@@ -20,5 +22,8 @@ router.post(
   validateRequest(createEventSchema),
   createEventController
 );
+
+router.patch("/:id", authenticate, validateRequest(updateEventSchema), updateEventController);
+router.delete("/:id", authenticate, deleteEventController);
 
 export { router as eventRouter };

@@ -13,6 +13,11 @@ export const createEventSchema = z.object({
   ),
 });
 
+export const updateEventSchema = createEventSchema.partial().strict().refine(
+  (payload) => Object.keys(payload).length > 0,
+  "At least one field is required"
+);
+
 export const eventIdSchema = z.string().regex(/^[1-9]\d*$/).transform(Number).pipe(
   z.number().int().positive().refine(Number.isSafeInteger)
 );

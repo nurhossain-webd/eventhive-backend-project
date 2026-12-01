@@ -8,6 +8,8 @@ export interface ICreateEventPayload {
   price: number;
 }
 
+export type IUpdateEventPayload = Partial<ICreateEventPayload>;
+
 export interface IEvent extends Omit<ICreateEventPayload, "price"> {
   id: number;
   available_seats: number;
