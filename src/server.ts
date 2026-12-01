@@ -1,7 +1,7 @@
 import app from "./app";
 import { env } from "./config/env";
 
-import { initDb } from "./config/db";
+import { initDb } from "./database/initDb";
 
 const startServer = async () => {
   try {
