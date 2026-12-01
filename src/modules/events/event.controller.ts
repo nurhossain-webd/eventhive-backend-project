@@ -1,6 +1,7 @@
 import type { Request, Response } from "express";
 import { AppError } from "../../utils/AppError";
-import { createEvent } from "./event.service";
+import { createEvent, getAllEvents, getEventById } from "./event.service";
+import { eventIdSchema, eventSearchSchema } from "./event.validation";
 
 export const createEventController = async (req: Request, res: Response) => {
   if (!req.user) {
@@ -12,6 +13,36 @@ export const createEventController = async (req: Request, res: Response) => {
   res.status(201).json({
     success: true,
     message: "Event created successfully",
+    data: event,
+  });
+};
+
+export const getAllEventsController = async (req: Request, res: Response) => {
+  const search = eventSearchSchema.safeParse(req.query.search);
+  if (!search.success) {
+    throw new AppError(400, "Invalid search query");
+  }
+
+  const events = await getAllEvents(search.data);
+
+  res.status(200).json({
+    success: true,
+    message: "Events retrieved successfully",
+    data: events,
+  });
+};
+
+export const getEventByIdController = async (req: Request, res: Response) => {
+  const id = eventIdSchema.safeParse(req.params.id);
+  if (!id.success) {
+    throw new AppError(400, "Invalid event ID");
+  }
+
+  const event = await getEventById(id.data);
+
+  res.status(200).json({
+    success: true,
+    message: "Event retrieved successfully",
     data: event,
   });
 };

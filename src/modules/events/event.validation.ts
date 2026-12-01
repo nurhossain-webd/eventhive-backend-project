@@ -12,3 +12,9 @@ export const createEventSchema = z.object({
     "Price must have at most two decimal places"
   ),
 });
+
+export const eventIdSchema = z.string().regex(/^[1-9]\d*$/).transform(Number).pipe(
+  z.number().int().positive().refine(Number.isSafeInteger)
+);
+
+export const eventSearchSchema = z.string().optional();

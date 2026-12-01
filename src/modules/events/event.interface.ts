@@ -16,3 +16,11 @@ export interface IEvent extends Omit<ICreateEventPayload, "price"> {
   created_at: Date;
   updated_at: Date;
 }
+
+export interface IEventWithOrganizer extends IEvent {
+  organizer: {
+    id: number;
+    name: string;
+    email: string;
+  };
+}

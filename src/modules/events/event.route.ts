@@ -1,10 +1,17 @@
 import { Router } from "express";
 import { authenticate, authorize } from "../../middleware/auth.middleware";
 import { validateRequest } from "../../middleware/validaterequest";
-import { createEventController } from "./event.controller";
+import {
+  createEventController,
+  getAllEventsController,
+  getEventByIdController,
+} from "./event.controller";
 import { createEventSchema } from "./event.validation";
 
 const router = Router();
+
+router.get("/", getAllEventsController);
+router.get("/:id", getEventByIdController);
 
 router.post(
   "/",
