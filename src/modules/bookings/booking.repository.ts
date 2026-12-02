@@ -98,11 +98,15 @@ export const calculateTotalPrice = async (
   ticketsBooked: number
 ) => {
   const result = await client.query(
-    `SELECT (price * $2::integer)::numeric(12, 2)::text AS total_price
+    `SELECT (price * $2::integer)::text AS total_price,
+       (price * $2::integer <= 9999999999.99::numeric) AS fits_price_column
      FROM events WHERE id = $1`,
     [eventId, ticketsBooked]
   );
-  return result.rows[0].total_price as string;
+  return result.rows[0] as {
+    total_price: string;
+    fits_price_column: boolean;
+  };
 };
 
 export const insertBooking = async (

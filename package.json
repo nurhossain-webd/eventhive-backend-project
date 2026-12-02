@@ -4,7 +4,7 @@
   "description": "EventHive event booking REST API",
   "main": "dist/server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "node scripts/integration-test.mjs",
     "start": "node dist/server.js",
     "dev": "tsx watch --env-file=.env src/server.ts",
     "build": "tsc"

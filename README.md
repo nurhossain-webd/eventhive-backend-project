@@ -4,6 +4,15 @@ EventHive is a modular RESTful backend application for managing events,
 ticket reservations, and seat availability with secure authentication
 and role-based authorization.
 
+## Video Explanation
+
+The following video explains two fundamental backend development concepts:
+
+1. JWT Authentication Flow
+2. Centralized Error Handling in Express
+
+[Watch the Video Explanation — Google Drive](https://drive.google.com/drive/folders/1jjPI5QjK1D_gySNOsnNpgEYOiBTVgiMY?usp=sharing)
+
 ## Technologies Used
 
 ![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat&logo=node.js&logoColor=white)
@@ -46,7 +55,7 @@ and role-based authorization.
 ### 1. Clone the Repository
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/nurhossain-webd/eventhive-backend-project.git
 cd eventhive-backend-project
 ```
 
@@ -58,7 +67,12 @@ npm ci
 
 ### 3. Configure Environment Variables
 
-Create a `.env` file in the root directory using `.env.example`.
+Copy `.env.example` to `.env` in the project root and replace
+its placeholder values.
+
+```bash
+cp .env.example .env
+```
 
 ```env
 PORT=3000
@@ -67,7 +81,8 @@ JWT_SECRET=your_secure_secret
 JWT_EXPIRES_IN=7d
 ```
 
-Never commit your actual `.env` file or expose database credentials.
+The application loads a local `.env` file when present.
+Deployment-provided environment variables remain supported.
 
 ### 4. Start the Development Server
 
@@ -91,11 +106,15 @@ npm start
 
 ## Available Scripts
 
-| Command         | Description                        |
-| --------------- | ---------------------------------- |
-| `npm run dev`   | Start the development server       |
-| `npm run build` | Compile TypeScript into JavaScript |
-| `npm start`     | Start the compiled application     |
+| Command         | Description                          |
+| --------------- | ------------------------------------ |
+| `npm run dev`   | Start the development server         |
+| `npm run build` | Compile TypeScript into JavaScript   |
+| `npm start`     | Start the compiled application       |
+| `npm test`      | Run the integration testing workflow |
+
+The integration testing workflow requires a running server and database.
+It creates and cleans up uniquely identified test records.
 
 ## API Endpoints
 
@@ -124,7 +143,7 @@ http://localhost:3000/api/v1
 
 Search events using:
 
-```
+```http
 GET /api/v1/events?search=technology
 ```
 
@@ -182,6 +201,8 @@ POST `/api/v1/auth/login`
 
 POST `/api/v1/events`
 
+Requires an organizer's JWT.
+
 ```json
 {
   "title": "TypeScript Workshop",
@@ -197,6 +218,8 @@ POST `/api/v1/events`
 ### Book Tickets
 
 POST `/api/v1/bookings`
+
+Requires a valid JWT.
 
 ```json
 {
@@ -216,6 +239,9 @@ POST `/api/v1/bookings`
   "data": {}
 }
 ```
+
+The `data` field contains an object, an array, or null,
+depending on the endpoint.
 
 ### Error Response
 
@@ -245,11 +271,11 @@ POST `/api/v1/bookings`
 
 The application uses three relational PostgreSQL tables.
 
-| Table    | Description                                     |
-| -------- | ----------------------------------------------- |
-| users    | User accounts, hashed passwords and roles       |
-| events   | Event information, prices and seat availability |
-| bookings | Ticket reservations and booking status          |
+| Table      | Description                                     |
+| ---------- | ----------------------------------------------- |
+| `users`    | User accounts, hashed passwords and roles       |
+| `events`   | Event information, prices and seat availability |
+| `bookings` | Ticket reservations and booking status          |
 
 ### Relationships
 
@@ -276,19 +302,22 @@ unique constraints and check constraints.
 ## Project Structure
 
 ```
-eventhive/
+eventhive-backend-project/
 ├── src/
 │   ├── config/
 │   ├── database/
-│   │   └── schemas/
+│   │   └── schema/
 │   ├── middleware/
 │   ├── modules/
 │   │   ├── auth/
-│   │   ├── event/
-│   │   └── booking/
+│   │   ├── events/
+│   │   └── bookings/
+│   ├── types/
 │   ├── utils/
 │   ├── app.ts
 │   └── server.ts
+├── scripts/
+│   └── integration-test.mjs
 ├── .env.example
 ├── .gitignore
 ├── package.json

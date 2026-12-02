@@ -34,14 +34,17 @@ export const createBooking = async (
       throw new AppError(400, "Not enough seats available");
     }
 
-    const totalPrice = await calculateTotalPrice(client, event.id, payload.tickets_booked);
+    const price = await calculateTotalPrice(client, event.id, payload.tickets_booked);
+    if (!price.fits_price_column) {
+      throw new AppError(400, "Booking total exceeds the supported price range");
+    }
     await decreaseAvailableSeats(client, event.id, payload.tickets_booked);
     const booking = await insertBooking(
       client,
       event.id,
       attendeeId,
       payload.tickets_booked,
-      totalPrice
+      price.total_price
     );
 
     await client.query("COMMIT");

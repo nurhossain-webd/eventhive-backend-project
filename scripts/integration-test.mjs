@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
 import jwt from "jsonwebtoken";
 import pg from "pg";
+
+if (existsSync(".env")) process.loadEnvFile(".env");
 
 const base = `http://127.0.0.1:${Number(process.env.PORT) || 3000}/api/v1`;
 const marker = `eventhive-test-${Date.now()}-${Math.random().toString(36).slice(2)}`;
