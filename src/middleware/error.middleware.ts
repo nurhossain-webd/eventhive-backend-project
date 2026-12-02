@@ -18,6 +18,19 @@ export const globalErrorHandler = (
     });
   }
 
+  if (
+    err instanceof SyntaxError &&
+    "status" in err &&
+    err.status === 400 &&
+    "body" in err
+  ) {
+    return res.status(400).json({
+      success: false,
+      message: "Validation Error",
+      errors: [{ field: "body", message: "Malformed JSON request body" }],
+    });
+  }
+
   // PostgreSQL duplicate email error
   if (
     typeof err === "object" &&
